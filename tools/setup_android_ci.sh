@@ -29,7 +29,7 @@ fi
 if [ -z "$JAVA_SDK" ]; then
   JAVA_SDK="$(dirname "$(dirname "$(readlink -f "$(command -v java)")")")"
 fi
-VERSION="${GODOT_TEMPLATES_VERSION:-4.7.stable}"
+VERSION="${GODOT_TEMPLATES_VERSION:-4.7.2.stable}"
 
 DATA="$GODOT_HOME/.local/share/godot"
 KEYSTORES="$DATA/keystores"
@@ -53,7 +53,7 @@ else
 fi
 
 # 2) Editor settings with SDK paths (Godot refuses to export without these).
-cat > "$CONF/editor_settings-4.7.tres" <<EOF
+cat > "$CONF/editor_settings-4.7.2.tres" <<EOF
 [gd_resource type="EditorSettings" format=3]
 
 [resource]
@@ -63,7 +63,7 @@ export/android/debug_keystore = "$KEYSTORES/debug.keystore"
 export/android/debug_keystore_pass = "android"
 export/android/debug_keystore_alias = "androiddebugkey"
 EOF
-echo "[setup] wrote editor_settings-4.7.tres"
+echo "[setup] wrote editor_settings-4.7.2.tres"
 
 # 3) Android export templates (ranged fetch; pass GODOT_TEMPLATES_LOCAL for offline tests).
 GODOT_TEMPLATES_DIR="$TPL" \
