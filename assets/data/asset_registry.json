@@ -1,9 +1,9 @@
 {
-  "generated_at": "2026-11-16T00:01:05Z",
+  "generated_at": "2026-12-05T23:20:59Z",
   "generator": "tools/check_asset_registry.py",
-  "unique_refs": 280,
-  "total_ref_occurrences": 422,
-  "static_ok": 276,
+  "unique_refs": 291,
+  "total_ref_occurrences": 461,
+  "static_ok": 287,
   "dynamic_ok": 4,
   "excepted": 0,
   "broken": [],
@@ -17,7 +17,7 @@
       ],
       "kind": "dynamic",
       "pattern": "assets/models/*.glb",
-      "matches": 36,
+      "matches": 40,
       "sample": [
         "assets/models/aggy_voxel_hero_hunter.glb",
         "assets/models/aggy_voxel_zombie_skeleton_dog.glb",
@@ -64,7 +64,7 @@
         "docs/CHARACTER_WIRING_AUDIT.md:46",
         "docs/CHARACTER_WIRING_AUDIT.md:77",
         "docs/CHARACTER_WIRING_AUDIT.md:121",
-        "scripts/core/Player.gd:1224"
+        "scripts/core/Player.gd:1282"
       ],
       "kind": "dynamic",
       "pattern": "assets/models/character_*.glb",
@@ -77,9 +77,9 @@
       ]
     }
   ],
-  "on_disk_glb": 339,
+  "on_disk_glb": 428,
   "missing_import_sidecars": [],
   "orphan_imports": [],
-  "sha256": "1334e3c5f68a9421",
+  "sha256": "f297898449bb77d1",
   "ok": true
 }
