@@ -5,7 +5,7 @@
 set -uo pipefail
 REPO="${CAP_REPO:-/root/muakbank_zombie}"
 cd "$REPO" || exit 1
-G="${CAP_GODOT:-/root/Godot_v4.7-stable_linux.x86_64}"
+G="${CAP_GODOT:-/root/Godot_v4.7.2-stable_linux.x86_64}"
 OUT="$REPO/build/capture"
 VAULT="${CAP_VAULT:-/storage/emulated/0/ObsidianVault/muakbank_zombie/renders}"
 PHONE_ADB="${CAP_ADB:-/root/bin/phone-adb}"

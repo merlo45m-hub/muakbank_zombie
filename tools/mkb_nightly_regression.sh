@@ -4,7 +4,7 @@
 # Runs the SAME full chain as .github/workflows/nightly-regression.yml on the VPS,
 # where the real Godot engine lives.
 set -uo pipefail
-GODOT_BIN="${MKB_GODOT:-/root/Godot_v4.7-stable_linux.x86_64}"
+GODOT_BIN="${MKB_GODOT:-/root/Godot_v4.7.2-stable_linux.x86_64}"
 REPO="${MKB_REPO:-/root/muakbank_zombie}"
 STATE_DIR="${MKB_STATE_DIR:-/root/.hermes}"
 LOG="$STATE_DIR/mkb_nightly.log"

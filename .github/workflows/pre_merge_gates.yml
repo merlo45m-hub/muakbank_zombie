@@ -30,12 +30,12 @@ jobs:
       - run: |
           sudo apt-get update -qq
           sudo apt-get install -y -qq xvfb unzip
-          curl -fsSL -o /tmp/godot.zip https://github.com/godotengine/godot-builds/releases/download/4.7-stable/Godot_v4.7-stable_linux.x86_64.zip
+          curl -fsSL -o /tmp/godot.zip https://github.com/godotengine/godot-builds/releases/download/4.7.2-stable/Godot_v4.7.2-stable_linux.x86_64.zip
           sudo unzip -q /tmp/godot.zip -d /opt
       - run: bash tools/regression_smoke.sh
         env:
-          GODOT_BIN: /opt/Godot_v4.7-stable_linux.x86_64
-      - run: xvfb-run -a /opt/Godot_v4.7-stable_linux.x86_64 --headless --path . --script tools/tests/run_tests.gd
+          GODOT_BIN: /opt/Godot_v4.7.2-stable_linux.x86_64
+      - run: xvfb-run -a /opt/Godot_v4.7.2-stable_linux.x86_64 --headless --path . --script tools/tests/run_tests.gd
   visual-capture:
     name: visual-capture-gate
     runs-on: ubuntu-latest
@@ -53,9 +53,9 @@ jobs:
           sudo apt-get update -qq
           sudo apt-get install -y -qq xvfb unzip
           python3 -m pip install --quiet Pillow
-          curl -fsSL -o /tmp/godot.zip https://github.com/godotengine/godot-builds/releases/download/4.7-stable/Godot_v4.7-stable_linux.x86_64.zip
+          curl -fsSL -o /tmp/godot.zip https://github.com/godotengine/godot-builds/releases/download/4.7.2-stable/Godot_v4.7.2-stable_linux.x86_64.zip
           sudo unzip -q /tmp/godot.zip -d /opt
-          test -x /opt/Godot_v4.7-stable_linux.x86_64
+          test -x /opt/Godot_v4.7.2-stable_linux.x86_64
       - name: GDScript typing guard
         run: python3 tools/check_gdscript_typing.py --changed --base=origin/main .
       - name: Render + validate captures (CI=1, no vault push)
@@ -64,13 +64,13 @@ jobs:
         # shipped Vulkan mobile renderer and are NOT device visual sign-off.
         env:
           CAP_REPO: ${{ github.workspace }}
-          CAP_GODOT: /opt/Godot_v4.7-stable_linux.x86_64
+          CAP_GODOT: /opt/Godot_v4.7.2-stable_linux.x86_64
         run: CI=1 bash tools/capture/render_and_push.sh
       - name: Title layout geometry gate (issue #63 I2)
         # Engine-side runtime rects -> explicit safe-area / overlap / stack
         # verdicts. The checker is fail-closed and writes layout_report.json.
         env:
-          CAP_GODOT: /opt/Godot_v4.7-stable_linux.x86_64
+          CAP_GODOT: /opt/Godot_v4.7.2-stable_linux.x86_64
         run: |
           set -euo pipefail
           mkdir -p build/capture
@@ -89,7 +89,7 @@ jobs:
           python3 tools/capture/check_title_layout.py build/capture/title_layout.json
       - name: Title typography and touch-target gate (issue #63 I3)
         env:
-          CAP_GODOT: /opt/Godot_v4.7-stable_linux.x86_64
+          CAP_GODOT: /opt/Godot_v4.7.2-stable_linux.x86_64
         run: |
           set -euo pipefail
           CAP_TYPO_OUT="$GITHUB_WORKSPACE/build/capture/title_typography.json" \
