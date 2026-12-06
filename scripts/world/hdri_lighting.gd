@@ -22,7 +22,7 @@ func _ready() -> void:
 	if world_env == null:
 		world_env = WorldEnvironment.new()
 		world_env.name = "WorldEnvironment"
-		get_parent().add_child(world_env)
+		get_parent().add_child.call_deferred(world_env)
 	var mat := PanoramaSkyMaterial.new()
 	mat.panorama = tex
 	var sky := Sky.new()
