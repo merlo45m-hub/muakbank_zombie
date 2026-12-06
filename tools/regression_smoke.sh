@@ -121,7 +121,7 @@
 #     - 'GODOT_SILENCE_ROOT_WARNING'                       root-user boot notice (also suppressed via env)
 #
 # CONFIG (env overrides, all optional)
-#   GODOT_BIN  engine binary      (default: /root/Godot_v4.7-stable_linux.x86_64)
+#   GODOT_BIN  engine binary      (default: /root/Godot_v4.7.2-stable_linux.x86_64)
 #   TIMEOUT_S  per-step timeout s (default: 420; the fresh import is the slowest)
 #   REUSE_IMPORT=1  keep .godot and skip the destructive fresh-import reset
 #                   for LOCAL retry runs; CI default remains a clean import.
@@ -132,7 +132,7 @@ set -uo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 PROJECT_ROOT="$(cd "${SCRIPT_DIR}/.." && pwd)"
-GODOT_BIN="${GODOT_BIN:-/root/Godot_v4.7-stable_linux.x86_64}"
+GODOT_BIN="${GODOT_BIN:-/root/Godot_v4.7.2-stable_linux.x86_64}"
 TIMEOUT_S="${TIMEOUT_S:-420}"
 FAST_PROBE_TIMEOUT="${FAST_PROBE_TIMEOUT:-120}"
 XVFB_RUN="${XVFB_RUN:-xvfb-run -a}"

@@ -91,7 +91,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 45
     env:
-      GODOT_BIN: /opt/Godot_v4.7-stable_linux.x86_64
+      GODOT_BIN: /opt/Godot_v4.7.2-stable_linux.x86_64
       GODOT_HOME: ${{ github.workspace }}/.ci_godot_home
       ANDROID_SDK: /usr/local/lib/android/sdk
     steps:
@@ -105,7 +105,7 @@ jobs:
           set -euo pipefail
           sudo apt-get update -qq
           sudo apt-get install -y -qq xvfb unzip
-          curl -fsSL -o /tmp/godot.zip https://github.com/godotengine/godot-builds/releases/download/4.7-stable/Godot_v4.7-stable_linux.x86_64.zip
+          curl -fsSL -o /tmp/godot.zip https://github.com/godotengine/godot-builds/releases/download/4.7.2-stable/Godot_v4.7.2-stable_linux.x86_64.zip
           sudo unzip -q /tmp/godot.zip -d /opt
           test -x "$GODOT_BIN"
 
