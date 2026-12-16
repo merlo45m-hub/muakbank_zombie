@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Install Godot 4.7 Android export templates WITHOUT downloading the whole .tpz.
+"""Install Godot 4.7.2 Android export templates WITHOUT downloading the whole .tpz.
 
-The official Godot_v4.7-stable_export_templates.tpz is ~1.28 GB, but an Android
+The official Godot_v4.7.2-stable_export_templates.tpz is ~1.28 GB, but an Android
 headless export needs only three entries (~232 MB):
     templates/android_debug.apk
     templates/android_release.apk
@@ -14,8 +14,8 @@ ubuntu-latest runners AND Termux/VPS. Env-overridable for offline testing.
 Install target: $GODOT_TEMPLATES_DIR (default ~/.local/share/godot/export_templates/<ver>)
 
 Env:
-  GODOT_TEMPLATES_URL     .tpz URL (default 4.7-stable godotengine release)
-  GODOT_TEMPLATES_VERSION version dir name (default 4.7.stable)
+  GODOT_TEMPLATES_URL     .tpz URL (default 4.7.2-stable godotengine release)
+  GODOT_TEMPLATES_VERSION version dir name (default 4.7.2.stable)
   GODOT_TEMPLATES_DIR     destination dir override
   GODOT_TEMPLATES_LOCAL   path to a local .tpz (offline test; skips HTTP)
   GODOT_TEMPLATES_FORCE   "1" re-install even if files exist with correct size
@@ -27,9 +27,9 @@ import zlib
 import urllib.request
 
 DEFAULT_URL = ("https://github.com/godotengine/godot/releases/download/"
-               "4.7-stable/Godot_v4.7-stable_export_templates.tpz")
+               "4.7.2-stable/Godot_v4.7.2-stable_export_templates.tpz")
 URL = os.environ.get("GODOT_TEMPLATES_URL", DEFAULT_URL)
-VERSION = os.environ.get("GODOT_TEMPLATES_VERSION", "4.7.stable")
+VERSION = os.environ.get("GODOT_TEMPLATES_VERSION", "4.7.2.stable")
 DEST = os.environ.get(
     "GODOT_TEMPLATES_DIR",
     os.path.expanduser("~/.local/share/godot/export_templates/" + VERSION))

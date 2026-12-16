@@ -1,4 +1,4 @@
-[gd_scene load_steps=19 format=3]
+[gd_scene load_steps=20 format=3]
 
 [sub_resource type="BoxMesh" id="BoxMesh_floor"]
 size = Vector3(110, 0.3, 110)
@@ -69,10 +69,20 @@ roughness = 0.15
 metallic = 0.4
 
 
+[sub_resource type="Environment" id="Environment_sewer"]
+background_mode = 1
+background_color = Color(0.04, 0.05, 0.07, 1)
+ambient_light_source = 1
+ambient_light_color = Color(0.60, 0.65, 0.70, 1)
+ambient_light_energy = 1.5
+
+
 [node name="Sewer" type="Node3D"]
 
-
 [node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_sewer")
+
+
 
 
 [node name="Floor" type="StaticBody3D" parent="."]
@@ -389,34 +399,34 @@ shape = SubResource("BoxShape3D_crate")
 [node name="AmbientLight" type="OmniLight3D" parent="Lighting"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 8, 0)
 light_color = Color(0.3, 0.35, 0.32, 1.0)
-light_energy = 0.35
-omni_range = 90
+light_energy = 2.0
+omni_range = 200
 
 
 [node name="TunnelLight0" type="OmniLight3D" parent="Lighting"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -25, 6, -25)
 light_color = Color(0.6, 0.75, 0.7, 1.0)
-light_energy = 0.7
-omni_range = 22
+light_energy = 2.0
+omni_range = 60
 
 
 [node name="TunnelLight1" type="OmniLight3D" parent="Lighting"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25, 6, 25)
 light_color = Color(0.6, 0.75, 0.7, 1.0)
-light_energy = 0.7
-omni_range = 22
+light_energy = 2.0
+omni_range = 60
 
 
 [node name="TunnelLight2" type="OmniLight3D" parent="Lighting"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -25, 6, 25)
 light_color = Color(0.6, 0.75, 0.7, 1.0)
-light_energy = 0.7
-omni_range = 22
+light_energy = 2.0
+omni_range = 60
 
 
 [node name="TunnelLight3" type="OmniLight3D" parent="Lighting"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25, 6, -25)
 light_color = Color(0.6, 0.75, 0.7, 1.0)
-light_energy = 0.7
-omni_range = 22
+light_energy = 2.0
+omni_range = 60
 

@@ -15,19 +15,19 @@ All three lint clean under `actionlint 1.7.7`. New job names deliberately avoid
 
 CI now builds the APK itself. `tools/install_android_templates.py` fetches only
 the three Android entries (~232 MB: `android_debug.apk`, `android_release.apk`,
-`version.txt`) from the 1.28 GB `Godot_v4.7-stable_export_templates.tpz` using
+`version.txt`) from the 1.28 GB `Godot_v4.7.2-stable_export_templates.tpz` using
 HTTP Range requests against the ZIP central directory — stdlib only, CRC-verified,
 idempotent (0 bytes on a second run). `tools/setup_android_ci.sh` wraps it and
 also seeds the two other things a clean runner lacks: a `keytool` debug keystore
-and `editor_settings-4.7.tres` with `android_sdk_path` / `java_sdk_path` (Godot
+and `editor_settings-4.7.2.tres` with `android_sdk_path` / `java_sdk_path` (Godot
 refuses to export without them). ubuntu-latest ships `ANDROID_HOME` build-tools
 34–37 incl. `apksigner`/`zipalign` and a JDK 17 (auto-detected by the script;
 verified via browser_search against actions/runner-images).
 
-`deploy.yml`'s `build-apk` job installs Godot 4.7 + xvfb, runs
+`deploy.yml`'s `build-apk` job installs Godot 4.7.2 + xvfb, runs
 `setup_android_ci.sh`, exports, validates the APK structure
 (`AndroidManifest.xml` / `classes.dex` / `resources.arsc`, clean CRC), and uploads
-`muakbank-zombie-apk-<sha>`. Godot 4.7 headless can return 134 at shutdown AFTER
+`muakbank-zombie-apk-<sha>`. Godot 4.7.2 headless can return 134 at shutdown AFTER
 a valid export, so the job asserts `[ DONE ] export` + the artifact, not the rc.
 
 The VPS systemd timer `muakbank-auto-export.timer` → `tools/vps_auto_export.py`
