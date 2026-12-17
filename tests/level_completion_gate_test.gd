@@ -3,13 +3,13 @@ extends GdUnitTestSuite
 ## Regression test for the campaign gate (_all_minigames_done / _check_level_complete).
 ##
 ## Under the 3-sandbox architecture _setup_objectives() pre-registers the five
-## SAND1 mini-game objectives on level 1 only; SAND2 (l2_armory_salvage) and
-## SAND3 (l3_rooftop_extraction) objectives are registered by THEIR embedded
-## controllers when the sandbox loads (ArmoryLockdownController /
-## EndgameExtractionController). The count==0 "survivable" safety net in
-## _all_minigames_done() therefore now only guards stripped/controller-less
-## levels — none of the 3 sandboxes are controller-less, so a real run is always
-## gated on its embedded mini-games.
+## SAND1 mini-game objectives on level 1, plus 2 of the 3 level-2 objectives
+## (l2_triage_roundup, l2_quarantine_breach); the remaining l2_armory_salvage
+## and all SAND3 objectives arrive from the embedded controllers when the
+## sandbox loads (ArmoryLockdownController / EndgameExtractionController). The
+## count==0 "survivable" safety net in _all_minigames_done() therefore only
+## guards levels with no minigame ids configured — every real sandbox is
+## controller-backed, so a real run is always gated on its embedded minigames.
 ##
 ## Uses the REAL classes via preload: Game.gd is instantiated WITHOUT entering the
 ## tree (no _ready side effects) and wired to a real ObjectiveManager. The current
@@ -38,11 +38,11 @@ func after_test() -> void:
 	if is_instance_valid(_game):
 		_game.free()
 
-## _setup_objectives() pre-registers mini-game objectives for level 1 only;
-## a non-level-1 run registers NONE there (SAND2/SAND3 objectives arrive from
-## the sandbox's embedded controllers instead). With zero registered the gate's
-## safety net treats the level as survivable — the stripped-level escape hatch.
-func test_non_level1_registers_no_minigame_objectives_and_is_survivable() -> void:
+## Level 2: _setup_objectives() pre-registers 2 of the 3 minigames
+## (l2_triage_roundup, l2_quarantine_breach); the third (l2_armory_salvage)
+## arrives from the ArmoryLockdownController when the sandbox loads. With one
+## still missing the gate must stay closed — it must not open early.
+func test_level2_partial_minigame_registration_blocks_completion() -> void:
 	Save.save_data["current_level"] = 2
 	_game._setup_objectives()
 	for id in L1_MINIGAME_IDS:
@@ -50,7 +50,18 @@ func test_non_level1_registers_no_minigame_objectives_and_is_survivable() -> voi
 	# Core objectives are still registered on every level.
 	assert_that(_objectives.objectives.has("eat_food")).is_true()
 	assert_that(_objectives.objectives.has("survive")).is_true()
-	# The safety net: zero registered minigame objectives -> winnable.
+	# The two l2 side challenges Game registers up front are present...
+	assert_that(_objectives.objectives.has("l2_triage_roundup")).is_true()
+	assert_that(_objectives.objectives.has("l2_quarantine_breach")).is_true()
+	# ...and the controller-owned armory objective is not, so the gate stays shut.
+	assert_that(_objectives.objectives.has("l2_armory_salvage")).is_false()
+	assert_that(_game._all_minigames_done()).is_false()
+
+## The survivability hatch is for levels with no minigame ids configured at all.
+func test_level_without_minigame_ids_is_survivable() -> void:
+	Save.save_data["current_level"] = 99
+	_game._setup_objectives()
+	assert_that(_objectives.objectives.has("l2_triage_roundup")).is_false()
 	assert_that(_game._all_minigames_done()).is_true()
 
 ## Level 1 registers exactly the l1_* trio; while they are not completed the gate
@@ -78,10 +89,15 @@ func test_level1_completed_minigames_open_the_gate() -> void:
 func test_sandbox2_registered_armory_minigame_blocks_and_opens_the_gate() -> void:
 	Save.save_data["current_level"] = 2
 	_game._setup_objectives()
-	# No pre-registration from _setup_objectives on level 2.
+	# Game pre-registers the two l2 side challenges; the armory objective is the
+	# controller-owned third and must arrive before the gate can open.
+	assert_that(_objectives.objectives.has("l2_triage_roundup")).is_true()
+	assert_that(_objectives.objectives.has("l2_quarantine_breach")).is_true()
 	assert_that(_objectives.objectives.has("l2_armory_salvage")).is_false()
 	_game.objective_manager.add_objective("l2_armory_salvage", "Recover armory supplies & breach lockdown", 1)
 	assert_that(_game._all_minigames_done()).is_false()
+	_game.objective_manager.update_progress("l2_triage_roundup", 1)
+	_game.objective_manager.update_progress("l2_quarantine_breach", 1)
 	_game.objective_manager.update_progress("l2_armory_salvage", 1)
 	assert_that(_objectives.is_objective_completed("l2_armory_salvage")).is_true()
 	assert_that(_game._all_minigames_done()).is_true()
