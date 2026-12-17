@@ -18,6 +18,12 @@ func _ready() -> void:
 	_wire_progression()
 
 
+## Re-read every registry from Save. Called after reset_progress so in-memory
+## state can't lag behind a reset/new-game save.
+func reload() -> void:
+	_load()
+
+
 func _load() -> void:
 	var save := get_node_or_null("/root/Save")
 	if save == null:

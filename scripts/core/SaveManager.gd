@@ -120,6 +120,11 @@ func reset_progress() -> void:
 	selected_skin = save_data.get("selected_skin", 0)
 	selected_skins = save_data.get("selected_skins", {}).duplicate()
 	save_game()
+	# Keep CollectionManager's in-memory copy in sync: a reset/new game must not
+	# leave stale collection, bestiary or dismantled-prop state behind.
+	var cm := get_node_or_null("/root/CollectionManager")
+	if cm != null and cm.has_method("reload"):
+		cm.call("reload")
 
 func _default_save_data() -> Dictionary:
 	"""Defaults derived from SaveSchema — single source of truth."""
