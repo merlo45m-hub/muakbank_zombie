@@ -123,13 +123,13 @@ for path in sorted(gd_files):
         if prev.endswith(("[", "(", "{", ",", "\\", "=", "+", "-", "*", "/")):
             continue
         if st.endswith(":"):
-            indent = len(line) - len(line.lstrip("\t"))
+            indent = len(line) - len(line.lstrip())
             j = i + 1
             while j < len(glines) and (not glines[j].strip() or glines[j].strip().startswith("#")):
                 j += 1
             if j < len(glines):
                 nxt = glines[j]
-                if len(nxt) - len(nxt.lstrip("\t")) <= indent:
+                if len(nxt) - len(nxt.lstrip()) <= indent:
                     issues.append(f"EMPTY BLOCK at {r}:{i+1} ({st[:40]})")
 
 # ── Resources (.tres) ────────────────────────────────────
