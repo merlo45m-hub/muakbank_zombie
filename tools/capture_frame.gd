@@ -101,12 +101,12 @@ func _process(_delta: float) -> bool:
             for x in range(w):
                 var a := img1.get_pixel(x, y)
                 var b := img2.get_pixel(x, y)
-                var dr := abs(a.r - b.r)
-                var dg := abs(a.g - b.g)
-                var db := abs(a.b - b.b)
+                var dr: float = abs(a.r - b.r)
+                var dg: float = abs(a.g - b.g)
+                var db: float = abs(a.b - b.b)
                 diff += 1 if max(dr, max(dg, db)) > 0.08 else 0
         diff += (img1.get_width() * img1.get_height() - total) + (img2.get_width() * img2.get_height() - total)
-        var pct := (float(diff) / float(total) * 100.0) if total > 0 else 0.0
+        var pct: float = (float(diff) / float(total) * 100.0) if total > 0 else 0.0
         print("CAPTURE_JSON:" + JSON.stringify({
             "ok": saved2 == OK, "scene": scene_path, "png": out, "png2": out2,
             "diff_pixels": diff, "diff_pct": pct, "wait_frames": wait_frames, "wait2": wait2}))
